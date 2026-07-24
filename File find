@@ -1,0 +1,33 @@
+import os
+import sys
+import fnmatch
+
+def search_files(directory, pattern):
+    try:
+        matches = []
+        for root, dirs, files in os.walk(directory):
+            for filename in fnmatch.filter(files, pattern):
+                matches.append(os.path.join(root, filename))
+        if matches:
+            print("Matching files:")
+            for match in matches:
+                print(match)
+        else:
+            print("No files found matching the pattern.")
+    except FileNotFoundError:
+        print(f"Directory '{directory}' not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+def main():
+    if len(sys.argv) < 3:
+        print("Usage: python file_search.py <directory> <pattern>")
+        return
+
+    directory = sys.argv[1]
+    pattern = sys.argv[2]
+
+    search_files(directory, pattern)
+
+if __name__ == "__main__":
+    main()
