@@ -1,0 +1,96 @@
+import os
+import sys
+
+def list_files(directory):
+    try:
+        files = os.listdir(directory)
+        print("Files in directory:")
+        for file in files:
+            print(file)
+    except FileNotFoundError:
+        print(f"Directory '{directory}' not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+def create_file(directory, filename, content=None):
+    try:
+        filepath = os.path.join(directory, filename)
+        with open(filepath, 'w') as file:
+            if content:
+                file.write(content)
+            print(f"File '{filename}' created successfully.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+def delete_file(directory, filename):
+    try:
+        filepath = os.path.join(directory, filename)
+        if os.path.exists(filepath):
+            os.remove(filepath)
+            print(f"File '{filename}' deleted successfully.")
+        else:
+            print(f"File '{filename}' not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+def rename_file(directory, old_filename, new_filename):
+    try:
+        old_filepath = os.path.join(directory, old_filename)
+        new_filepath = os.path.join(directory, new_filename)
+        if os.path.exists(old_filepath):
+            os.rename(old_filepath, new_filepath)
+            print(f"File '{old_filename}' renamed to '{new_filename}' successfully.")
+        else:
+            print(f"File '{old_filename}' not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+def read_file(directory, filename):
+    try:
+        filepath = os.path.join(directory, filename)
+        if os.path.exists(filepath):
+            with open(filepath, 'r') as file:
+                content = file.read()
+                print(f"Content of '{filename}':\n{content}")
+        else:
+            print(f"File '{filename}' not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+def write_file(directory, filename, content):
+    try:
+        filepath = os.path.join(directory, filename)
+        with open(filepath, 'w') as file:
+            file.write(content)
+            print(f"Content written to '{filename}' successfully.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python file_ops.py <command> [directory] [filename] [content]")
+        print("Commands: list, create, delete, rename, read, write")
+        return
+
+    command = sys.argv[1].lower()
+    directory = sys.argv[2] if len(sys.argv) > 2 else '.'
+    filename = sys.argv[3] if len(sys.argv) > 3 else None
+    content = sys.argv[4] if len(sys.argv) > 4 else None
+
+    if command == 'list':
+        list_files(directory)
+    elif command == 'create' and filename:
+        create_file(directory, filename, content)
+    elif command == 'delete' and filename:
+        delete_file(directory, filename)
+    elif command == 'rename' and filename and len(sys.argv) > 4:
+        rename_file(directory, filename, sys.argv[4])
+    elif command == 'read' and filename:
+        read_file(directory, filename)
+    elif command == 'write' and filename and content:
+        write_file(directory, filename, content)
+    else:
+        print("Invalid command or missing arguments.")
+
+if __name__ == "__main__":
+    main()
